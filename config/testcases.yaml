@@ -1,0 +1,59 @@
+test_suites:
+  - name: "VS_Disable_Test_Suite"
+    description: "Test suite for disabling virtual services"
+    test_cases:
+      - id: "TC001"
+        name: "Disable Backend Virtual Service"
+        target_vs_name: "backend-vs-t1r_1000-1"
+        stages:
+          pre_fetch:
+            enabled: true
+            fetch_entities:
+              - tenants
+              - virtualservices
+              - serviceengines
+          pre_validation:
+            enabled: true
+            expected_state:
+              enabled: true
+          task:
+            enabled: true
+            action: "disable"
+            payload:
+              enabled: false
+          post_validation:
+            enabled: true
+            expected_state:
+              enabled: false
+
+      - id: "TC002"
+        name: "Parallel Disable Test"
+        target_vs_name: "backend-vs-t1r_1000-1"
+        stages:
+          pre_fetch:
+            enabled: true
+            fetch_entities:
+              - virtualservices
+          pre_validation:
+            enabled: true
+            expected_state:
+              enabled: true
+          task:
+            enabled: true
+            action: "disable"
+            payload:
+              enabled: false
+          post_validation:
+            enabled: true
+            expected_state:
+              enabled: false
+
+mock_components:
+  ssh:
+    host: "192.168.1.100"
+    port: 22
+    username: "admin"
+  rdp:
+    host: "192.168.1.101"
+    port: 3389
+    username: "administrator"

@@ -1,0 +1,19 @@
+api:
+  base_url: "https://semantic-brandea-banao-dc049ed0.koyeb.app"
+  endpoints:
+    register: "/register"
+    login: "/login"
+    tenants: "/api/tenant"
+    virtualservices: "/api/virtualservice"
+    serviceengines: "/api/serviceengine"
+  timeout: 30
+  retry_attempts: 3
+
+credentials:
+  username: "testuser_fw2"
+  password: "SecurePass123!"
+
+execution:
+  parallel_workers: 4
+  log_level: "INFO"
+  output_dir: "results"
